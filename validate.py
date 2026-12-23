@@ -4,6 +4,7 @@
 import argparse
 import csv
 import json
+import math
 import re
 import sys
 from datetime import datetime
@@ -29,6 +30,8 @@ def check_value(value, rule):
         try:
             number = float(value)
         except ValueError:
+            return "not a number"
+        if not math.isfinite(number):
             return "not a number"
     elif kind == "date":
         fmt = rule.get("format", "%Y-%m-%d")
@@ -102,7 +105,7 @@ def main():
             for name, rule in columns.items():
                 if name not in reader.fieldnames:
                     continue
-                value = row.get(name) or ""
+                value = (row.get(name) or "").strip()
                 problem = check_value(value, rule)
                 if problem:
                     problems.append((line, name, value, problem))
@@ -117,7 +120,8 @@ def main():
         writer.writerows(problems)
 
     print(f"checked {rows} rows")
-    print(f"found {len(problems)} problems")
+    word = "problem" if len(problems) == 1 else "problems"
+    print(f"found {len(problems)} {word}")
     print("report saved to", args.report)
     return 1 if problems else 0
 
