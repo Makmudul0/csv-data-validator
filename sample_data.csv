@@ -1,0 +1,5 @@
+id,name,price,status,order_date,email
+1,Rahim,120.5,paid,2026-12-01,rahim@example.com
+2,Karim,80,pending,2026-12-02,karim@example.com
+2,Selina,-5,unknown,2026-02-31,not-an-email
+3,,abc,paid,01/12/2026,selina@example.com

@@ -1,0 +1,11 @@
+{
+  "required_columns": ["id", "name", "price", "status", "order_date"],
+  "columns": {
+    "id": {"type": "int", "required": true, "unique": true},
+    "name": {"type": "text", "required": true},
+    "price": {"type": "float", "min": 0},
+    "status": {"allowed": ["paid", "pending", "cancelled"]},
+    "order_date": {"type": "date", "format": "%Y-%m-%d"},
+    "email": {"type": "email"}
+  }
+}

@@ -1,0 +1,9 @@
+row,column,value,problem
+4,id,2,duplicate value
+4,price,-5,below minimum 0
+4,status,unknown,not in allowed values
+4,order_date,2026-02-31,date does not match %Y-%m-%d
+4,email,not-an-email,not a valid email
+5,name,,value is missing
+5,price,abc,not a number
+5,order_date,01/12/2026,date does not match %Y-%m-%d
